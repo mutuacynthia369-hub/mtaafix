@@ -1,0 +1,615 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #263238;
+  background: #ffffff;
+}
+
+.app {
+  width: 100%;
+}
+
+/* Navigation */
+
+.navbar {
+  height: 80px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  color: #176b3a;
+}
+
+.logo span {
+  color: #e6a817;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #176b3a;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.login-btn {
+  background: transparent;
+  color: #176b3a;
+  padding: 12px 20px;
+}
+
+.register-btn {
+  background: #176b3a;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 5px;
+}
+
+/* Hero Section */
+
+.hero-section {
+  min-height: 520px;
+  padding: 100px 8%;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(
+    110deg,
+    #eaf5ed,
+    #f7fbf7
+  );
+}
+
+.hero-content {
+  max-width: 750px;
+}
+
+.welcome {
+  color: #176b3a;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.hero-content h1 {
+  font-size: 52px;
+  line-height: 1.2;
+  margin-bottom: 22px;
+  color: #173d29;
+}
+
+.hero-content h1 span {
+  color: #d99b14;
+}
+
+.hero-description {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #59675e;
+  max-width: 650px;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.primary-btn {
+  background: #176b3a;
+  color: white;
+  padding: 16px 24px;
+  border-radius: 5px;
+}
+
+.secondary-btn {
+  background: white;
+  color: #176b3a;
+  border: 1px solid #176b3a;
+  padding: 16px 24px;
+  border-radius: 5px;
+}
+
+.primary-btn:hover,
+.register-btn:hover {
+  background: #10522c;
+}
+
+.secondary-btn:hover {
+  background: #eaf5ed;
+}
+
+/* Services */
+
+.services-section {
+  padding: 80px 8%;
+  text-align: center;
+}
+
+.services-section h2,
+.about-section h2 {
+  font-size: 34px;
+  color: #173d29;
+  margin-bottom: 15px;
+}
+
+.section-description {
+  color: #718078;
+  margin-bottom: 45px;
+  font-size: 16px;
+}
+
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.service-card {
+  padding: 35px 25px;
+  background: white;
+  border: 1px solid #e5eee7;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+}
+
+.service-icon {
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  color: #176b3a;
+  margin-bottom: 15px;
+  font-size: 21px;
+}
+
+.service-card p {
+  color: #718078;
+  line-height: 1.7;
+}
+
+/* About */
+
+.about-section {
+  padding: 75px 15%;
+  background: #eaf5ed;
+  text-align: center;
+}
+
+.about-section p {
+  max-width: 800px;
+  margin: 20px auto 0;
+  line-height: 1.9;
+  color: #59675e;
+  font-size: 17px;
+}
+
+/* Footer */
+
+footer {
+  background: #173d29;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+footer h2 {
+  margin-bottom: 12px;
+}
+
+footer p {
+  margin: 10px 0;
+  color: #d5e4d9;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 768px) {
+
+  .navbar {
+    height: auto;
+    padding: 20px 5%;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .nav-links {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .hero-section {
+    padding: 70px 6%;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .service-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .about-section {
+    padding: 60px 7%;
+  }
+}
+/* Authentication Pages */
+
+.auth-container {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background: #eaf5ed;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.auth-card h2 {
+  text-align: center;
+  color: #176b3a;
+  margin-bottom: 12px;
+  font-size: 28px;
+}
+
+.auth-card > p {
+  text-align: center;
+  color: #718078;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-card label {
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #263238;
+}
+
+.auth-card input {
+  padding: 13px;
+  margin-bottom: 20px;
+  border: 1px solid #d5ded8;
+  border-radius: 5px;
+  font-size: 15px;
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: #176b3a;
+}
+
+.auth-btn {
+  background: #176b3a;
+  color: white;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 5px;
+}
+
+.auth-link {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.auth-link a {
+  color: #176b3a;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.success-message {
+  background: #e0f5e7;
+  color: #176b3a;
+  padding: 12px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+.error-message {
+  background: #fde8e8;
+  color: #b42318;
+  padding: 12px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+/* Dashboard */
+
+.dashboard {
+    min-height: 100vh;
+    background: #f4f7f5;
+}
+
+.dashboard-header {
+    background: #176b45;
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dashboard-header button {
+    background: #ffffff;
+    color: #176b45;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.dashboard-content {
+    padding: 40px;
+}
+
+.dashboard-content h2 {
+    color: #176b45;
+    margin-bottom: 10px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-card h3 {
+    color: #176b45;
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: #555;
+    line-height: 1.6;
+    min-height: 65px;
+}
+
+.dashboard-card button {
+    background: #176b45;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.dashboard-card button:hover {
+    background: #105234;
+}
+/* =================================
+   MtaaFix Forms and Service Pages
+================================= */
+
+.dashboard-content {
+    min-height: 85vh;
+    padding: 50px 8%;
+    background: #f4f8f5;
+}
+
+.dashboard-content h2 {
+    color: #176b3a;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.dashboard-content h3 {
+    color: #176b3a;
+    margin: 20px 0;
+}
+
+.dashboard-content > p {
+    color: #66756b;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* Forms */
+
+.dashboard-content form {
+    max-width: 650px;
+    background: white;
+    padding: 35px;
+    margin-top: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-content form label {
+    font-weight: bold;
+    color: #263d30;
+    margin-bottom: 9px;
+}
+
+.dashboard-content form input,
+.dashboard-content form select,
+.dashboard-content form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 22px;
+    border: 1px solid #d5e1d8;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    background: #fff;
+}
+
+.dashboard-content form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.dashboard-content form input:focus,
+.dashboard-content form select:focus,
+.dashboard-content form textarea:focus {
+    border-color: #176b3a;
+    box-shadow: 0 0 0 3px rgba(23, 107, 58, 0.1);
+}
+
+/* Buttons */
+
+.dashboard-content button {
+    background: #176b3a;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.dashboard-content button:hover {
+    background: #10522c;
+    transform: translateY(-2px);
+}
+
+.dashboard-content button:disabled {
+    background: #8ba997;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Reports and Collection Cards */
+
+.report-card,
+.collection-card,
+.payment-card {
+    background: white;
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 10px;
+    border-left: 5px solid #176b3a;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    max-width: 850px;
+}
+
+.report-card h3,
+.collection-card h3,
+.payment-card h3 {
+    color: #176b3a;
+    margin-bottom: 15px;
+}
+
+.report-card p,
+.collection-card p,
+.payment-card p {
+    color: #56645b;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+/* Status Labels */
+
+.status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #fff3cd;
+    color: #856404;
+}
+
+/* Empty States */
+
+.empty-state {
+    background: white;
+    padding: 35px;
+    margin-top: 25px;
+    border-radius: 10px;
+    color: #718078;
+    text-align: center;
+    max-width: 750px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .dashboard-content {
+        padding: 30px 5%;
+    }
+
+    .dashboard-content form {
+        padding: 22px;
+    }
+
+    .dashboard-content h2 {
+        font-size: 25px;
+    }
+
+    .report-card,
+    .collection-card,
+    .payment-card {
+        padding: 18px;
+    }
+}
