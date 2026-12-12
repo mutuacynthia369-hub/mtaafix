@@ -2,106 +2,175 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 
 function Login() {
+    const navigate = useNavigate()
 
-  const navigate = useNavigate()
-
-  const [formData, setFormData] = useState({
-    username: '',
-    password: ''
-  })
-
-  const [error, setError] = useState('')
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
+    const [formData, setFormData] = useState({
+        username: '',
+        password: ''
     })
-  }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setError('')
+    const [error, setError] = useState('')
+    const [loading, setLoading] = useState(false)
 
-    try {
-      const response = await fetch(
-        'http://127.0.0.1:8000/api/accounts/login/',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(formData)
-        }
-      )
-
-      const data = await response.json()
-
-      if (response.ok) {
-
-        localStorage.setItem('token', data.token)
-        localStorage.setItem('user', JSON.stringify(data))
-
-        navigate('/dashboard')
-
-      } else {
-        setError(data.error || 'Invalid username or password.')
-      }
-
-    } catch (err) {
-      setError('Unable to connect to the server.')
+    // Handle input changes
+    const handleChange = (e) => {
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value
+        })
     }
-  }
 
-  return (
-    <div className="auth-container">
+    // Handle login
+    const handleSubmit = async (e) => {
+        e.preventDefault()
 
-      <div className="auth-card">
+        setError('')
+        setLoading(true)
 
-        <h2>Welcome Back</h2>
+        try {
+            const response = await fetch(
+                'http://127.0.0.1:8000/api/accounts/login/',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                }
+            )
 
-        <p>Login to your MtaaFix account.</p>
+            const data = await response.json()
 
-        {error && <div className="error-message">{error}</div>}
+            console.log('LOGIN RESPONSE:', data)
 
-        <form onSubmit={handleSubmit}>
+            if (!response.ok) {
+                throw new Error(
+                    data.detail ||
+                    data.error ||
+                    data.non_field_errors?.[0] ||
+                    'Invalid username or password.'
+                )
+            }
 
-          <label>Username</label>
+            // Save authentication token
+            localStorage.setItem('token', data.token)
 
-          <input
-            type="text"
-            name="username"
-            value={formData.username}
-            onChange={handleChange}
-            placeholder="Enter your username"
-            required
-          />
+            // Save user information
+            localStorage.setItem(
+                'user',
+                JSON.stringify({
+                    id: data.user_id,
+                    username: data.username,
+                    role: data.role
+                })
+            )
 
-          <label>Password</label>
+            // Navigate to dashboard
+            navigate('/dashboard')
 
-          <input
-            type="password"
-            name="password"
-            value={formData.password}
-            onChange={handleChange}
-            placeholder="Enter your password"
-            required
-          />
+        } catch (err) {
+            console.error('Login error:', err)
 
-          <button type="submit" className="auth-btn">
-            Login
-          </button>
+            setError(
+                err.message || 'Something went wrong. Please try again.'
+            )
+        } finally {
+            setLoading(false)
+        }
+    }
 
-        </form>
+    return (
+        <div className="login-page">
 
-        <p className="auth-link">
-          Don't have an account? <Link to="/register">Register</Link>
-        </p>
+            <header className="login-header">
+                <Link to="/" className="login-logo">
+                    MtaaFix
+                </Link>
+            </header>
 
-      </div>
+            <div className="login-card">
 
-    </div>
-  )
+                <div className="login-icon">🔐</div>
+
+                <h2>Welcome Back!</h2>
+
+                <p className="login-subtitle">
+                    Login to your MtaaFix account
+                </p>
+
+                {error && (
+                    <div className="login-error">
+                        {error}
+                    </div>
+                )}
+
+                <form onSubmit={handleSubmit}>
+
+                    <div className="login-field">
+                        <label htmlFor="username">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            value={formData.username}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+
+                    <div className="login-field">
+                        <label htmlFor="password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            value={formData.password}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+
+                    <button
+                        type="submit"
+                        className="login-button"
+                        disabled={loading}
+                    >
+                        {loading ? 'Logging in...' : 'Login'}
+                    </button>
+
+                </form>
+
+                <div className="login-divider">
+                    <span>OR</span>
+                </div>
+
+                <p className="login-register">
+                    Don't have an account?{' '}
+                    <Link to="/register">
+                        Register here
+                    </Link>
+                </p>
+
+                <Link to="/" className="login-home">
+                    ← Back to Home
+                </Link>
+
+            </div>
+
+            <footer className="login-footer">
+                © 2026 MtaaFix. All rights reserved.
+            </footer>
+
+        </div>
+    )
 }
 
 export default Login
